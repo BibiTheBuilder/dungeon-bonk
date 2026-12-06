@@ -13,6 +13,17 @@ Play it in the browser: open `index.html`. It runs on phones and computers, with
 
 ## Credits
 
-- Some creature ideas were inspired by the System Reference Document 5.1 (SRD 5.1) by Wizards of the Coast, licensed under CC-BY-4.0: https://creativecommons.org/licenses/by/4.0/. All names, drawings and behaviours in the game are our own.
+- Some creature ideas were inspired by the System Reference Document 5.1 ("SRD 5.1") by Wizards of the Coast LLC, available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License: https://creativecommons.org/licenses/by/4.0/legalcode. All names, drawings and behaviours in the game are our own.
 - Not affiliated with or endorsed by Wizards of the Coast.
-- Fonts: Fredoka, Luckiest Guy, MedievalSharp and Uncial Antiqua, all under the SIL Open Font License 1.1: https://openfontlicense.org. They are embedded in the game file, so it makes no outside requests.
+- All music and sound effects are made in code by the game itself.
+
+### Fonts
+
+The fonts are embedded in the game file, so it makes no outside requests.
+
+- **Fredoka**: Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One). SIL Open Font License 1.1.
+- **MedievalSharp**: Copyright (c) 2011, wmk69, with Reserved Font Name MedievalSharp. SIL Open Font License 1.1.
+- **Uncial Antiqua**: Copyright (c) 2011 by Brian J. Bonislawsky DBA Astigmatic (AOETI), with Reserved Font Name "Uncial Antiqua". SIL Open Font License 1.1.
+- **Luckiest Guy**: Copyright (c) 2010 by Brian J. Bonislawsky DBA Astigmatic (AOETI). Apache License 2.0.
+
+Licence texts: SIL Open Font License 1.1 at https://openfontlicense.org/open-font-license-official-text/ and Apache License 2.0 at https://www.apache.org/licenses/LICENSE-2.0.
