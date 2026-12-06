@@ -266,8 +266,15 @@ function ac(){if(AC&&AC.state==='closed'){AC=null;if(typeof MUS!=='undefined'&&M
  if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();acWake();return AC}
 ['touchend','pointerdown','click'].forEach(ev=>document.addEventListener(ev,acWake,{capture:true,passive:true}));
 // Go quiet while the game is hidden (other tab/app); the sound comes back when you return.
-function acSleep(){if(!AC||AC.state!=='running')return;try{const p=AC.suspend();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden)acSleep();else acWake()});window.addEventListener('pageshow',acWake);window.addEventListener('pagehide',acSleep);
+// Phones (iPhone most of all) can hand back a sound engine that says "running" but stays silent,
+// so on return we swap in a fresh one and restart the music if it was on.
+let acStale=false;
+function acSleep(){if(!AC)return;acStale=true;if(AC.state!=='running')return;try{const p=AC.suspend();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+function acFresh(){if(!acStale||!AC)return;acStale=false;const had=typeof MUS!=='undefined'&&!!MUS;
+ if(had){clearInterval(MUS.timer);MUS=null}const old=AC;AC=null;try{const p=old.close();if(p&&p.catch)p.catch(()=>{})}catch(e){}
+ ac();if(had)musicStart()}
+function acBack(){acFresh();acWake()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)acSleep();else acBack()});window.addEventListener('pageshow',acBack);window.addEventListener('pagehide',acSleep);
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 // a little cartoon voice: a buzzy tone shaped by two vowel filters
 const VOW={a:[800,1150],o:[450,800],u:[330,700],e:[420,1900],i:[300,2300]};
