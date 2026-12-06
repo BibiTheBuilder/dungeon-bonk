@@ -265,7 +265,9 @@ function acWake(){if(!AC||AC.state==='running')return;try{const p=AC.resume();if
 function ac(){if(AC&&AC.state==='closed'){AC=null;if(typeof MUS!=='undefined'&&MUS){clearInterval(MUS.timer);MUS=null}}
  if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();acWake();return AC}
 ['touchend','pointerdown','click'].forEach(ev=>document.addEventListener(ev,acWake,{capture:true,passive:true}));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)acWake()});window.addEventListener('pageshow',acWake);
+// Go quiet while the game is hidden (other tab/app); the sound comes back when you return.
+function acSleep(){if(!AC||AC.state!=='running')return;try{const p=AC.suspend();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)acSleep();else acWake()});window.addEventListener('pageshow',acWake);window.addEventListener('pagehide',acSleep);
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 // a little cartoon voice: a buzzy tone shaped by two vowel filters
 const VOW={a:[800,1150],o:[450,800],u:[330,700],e:[420,1900],i:[300,2300]};
